@@ -72,7 +72,7 @@ async function startInterview() {
     speakBtn.disabled = true;
     
     try {
-        const response = await fetch('http://localhost:3000/api/interview/start', {
+        const response = await fetch('https://ai-powered-interviewer.onrender.com/api/interview/start', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -174,7 +174,8 @@ async function evaluateAnswer(answer) {
     speakBtn.disabled = true;
     
     try {
-        const response = await fetch('http://localhost:3000/api/interview/evaluate', {
+        // const response = await fetch('http://localhost:3000/api/interview/evaluate', {
+        const response = await fetch('https://ai-powered-interviewer.onrender.com/api/interview/evaluate', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -211,7 +212,7 @@ async function getNextQuestion() {
     speakBtn.disabled = true;
     
     try {
-        const response = await fetch('http://localhost:3000/api/interview/next', {
+        const response = await fetch('https://ai-powered-interviewer.onrender.com/api/interview/next', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -256,7 +257,7 @@ async function endInterview() {
     statusEl.textContent = 'Generating interview summary...';
     
     try {
-        const response = await fetch('http://localhost:3000/api/interview/end', {
+        const response = await fetch('https://ai-powered-interviewer.onrender.com/api/interview/end', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
