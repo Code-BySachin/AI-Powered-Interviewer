@@ -140,7 +140,13 @@ app.post('/api/interview/end', async (req, res) => {
         if (!interview) {
             return res.status(404).json({ error: 'Interview not found' });
         }
-        
+
+        const answeredQuestions = interview.evaluation.filter((item)=> item.answer && item.answer.trim().length>0)
+        if (answeredQuestions.length===0) {
+            return res.status(200).json({
+                summary: 'No answers provided. No feedback available.'
+            });
+        }
         const prompt = `Generate a summary and evaluation of the technical interview about ${interview.topic} at ${interview.difficulty} level. 
         The interview included these Q&A pairs: ${JSON.stringify(interview.evaluation)}.
         Provide a concise overall assessment (3-4 sentences) and a list of key strengths and areas for improvement.`;
